@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная 7 — Простые скрипты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Лабораторная работа № 7</h1>
+        <p>Простые скрипты (Вариант 8 + полный набор)</p>
+        <a href="../index.html" style="color: #fff; text-decoration: underline; display: inline-block; margin-top: 10px;">← Вернуться в каталог</a>
+    </header>
+
+    <main>
+        <!-- БЛОК 1: ЧИСЛА -->
+        <h2 class="block-title">Блок 1: Числа</h2>
+        <div class="labs">
+            <div class="lab-card">
+                <h3>1. Сложение трёх чисел</h3>
+                <div class="input-group">
+                    <input type="number" id="t1-a" placeholder="a">
+                    <input type="number" id="t1-b" placeholder="b">
+                    <input type="number" id="t1-c" placeholder="c">
+                </div>
+                <button onclick="runSumThree()">Сложить</button>
+                <div class="result" id="res-t1">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>2. Проверка на отрицательное число</h3>
+                <input type="number" id="t2-num" placeholder="Введите число">
+                <button onclick="runIsNegative()">Проверить</button>
+                <div class="result" id="res-t2">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>3. Умножение чисел</h3>
+                <div class="input-group">
+                    <input type="number" id="t3-a" placeholder="a">
+                    <input type="number" id="t3-b" placeholder="b">
+                </div>
+                <button onclick="runMultiply()">Умножить</button>
+                <div class="result" id="res-t3">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>4. Определение целого числа</h3>
+                <input type="text" id="t4-num" placeholder="Например, 5.5">
+                <button onclick="runIsInteger()">Проверить</button>
+                <div class="result" id="res-t4">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>5. Подсчет процента</h3>
+                <div class="input-group">
+                    <input type="number" id="t5-total" placeholder="Total">
+                    <input type="number" id="t5-percent" placeholder="%">
+                </div>
+                <button onclick="runPercentage()">Вычислить</button>
+                <div class="result" id="res-t5">—</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 2: СТРОКИ -->
+        <h2 class="block-title">Блок 2: Строки</h2>
+        <div class="labs">
+            <div class="lab-card">
+                <h3>1. Последний символ строки</h3>
+                <input type="text" id="t6-str" placeholder="Введите текст">
+                <button onclick="runLastChar()">Показать</button>
+                <div class="result" id="res-t6">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>2. Нижний регистр</h3>
+                <input type="text" id="t7-str" placeholder="Введите текст">
+                <button onclick="runToLower()">Преобразовать</button>
+                <div class="result" id="res-t7">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>3. Проверка вхождения подстроки</h3>
+                <div class="input-group">
+                    <input type="text" id="t8-str" placeholder="Строка">
+                    <input type="text" id="t8-sub" placeholder="Подстрока">
+                </div>
+                <button onclick="runContains()">Проверить</button>
+                <div class="result" id="res-t8">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>4. Удвоение строки</h3>
+                <input type="text" id="t9-str" placeholder="Введите текст">
+                <button onclick="runRepeatTwice()">Удвоить</button>
+                <div class="result" id="res-t9">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>5. Удаление пробелов</h3>
+                <input type="text" id="t10-str" placeholder="  Текст с пробелами  ">
+                <button onclick="runTrimSpaces()">Обрезать</button>
+                <div class="result" id="res-t10">—</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 3: БУЛЕВЫ -->
+        <h2 class="block-title">Блок 3: Булевы значения</h2>
+        <div class="labs">
+            <div class="lab-card">
+                <h3>1. Логическое "И НЕ" (a && !b)</h3>
+                <div class="input-group">
+                    <select id="t11-a"><option value="true">true</option><option value="false">false</option></select>
+                    <select id="t11-b"><option value="true">true</option><option value="false">false</option></select>
+                </div>
+                <button onclick="runAndNot()">Вычислить</button>
+                <div class="result" id="res-t11">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>2. Проверка значения (isTrue)</h3>
+                <select id="t12-val"><option value="true">true</option><option value="false">false</option><option value="1">1 (число)</option></select>
+                <button onclick="runIsTrue()">Проверить</button>
+                <div class="result" id="res-t12">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>3. Сравнение двух значений</h3>
+                <div class="input-group">
+                    <select id="t13-a"><option value="true">true</option><option value="false">false</option></select>
+                    <select id="t13-b"><option value="true">true</option><option value="false">false</option></select>
+                </div>
+                <button onclick="runIsSame()">Сравнить</button>
+                <div class="result" id="res-t13">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>4. Исключающее ИЛИ (XOR)</h3>
+                <div class="input-group">
+                    <select id="t14-a"><option value="true">true</option><option value="false">false</option></select>
+                    <select id="t14-b"><option value="true">true</option><option value="false">false</option></select>
+                </div>
+                <button onclick="runXor()">Вычислить</button>
+                <div class="result" id="res-t14">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>5. Обратное значение (toggle)</h3>
+                <select id="t15-val"><option value="true">true</option><option value="false">false</option></select>
+                <button onclick="runToggle()">Инвертировать</button>
+                <div class="result" id="res-t15">—</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 4: ОБЪЕКТЫ -->
+        <!-- БЛОК 4: ОБЪЕКТЫ -->
+        <h2 class="block-title">Блок 4: Объекты</h2>
+        <div class="labs">
+            <!-- Задача 1 -->
+            <div class="lab-card">
+                <h3>1. Проверка существования свойства</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.4;">
+                    Тестовый объект:<br>
+                    <code style="background: #f0f4f8; padding: 2px 4px; border-radius: 3px; font-size: 12px;">
+                        { name: "Kate", age: 20, city: "Minsk" }
+                    </code>
+                </p>
+                <input type="text" id="t16-key" placeholder="Ключ (например, name)">
+                <button onclick="runHasKey()">Проверить</button>
+                <div class="result" id="res-t16">—</div>
+            </div>
+
+            <!-- Задача 2 -->
+            <div class="lab-card">
+                <h3>2. Получение всех ключей</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.4;">
+                    Тестовый объект:<br>
+                    <code style="background: #f0f4f8; padding: 2px 4px; border-radius: 3px; font-size: 12px;">
+                        { name: "Kate", age: 20, city: "Minsk" }
+                    </code>
+                </p>
+                <button onclick="runGetKeys()">Показать ключи</button>
+                <div class="result" id="res-t17">—</div>
+            </div>
+
+            <!-- Задача 3 -->
+            <div class="lab-card">
+                <h3>3. Сравнение двух объектов</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.4;">
+                    Тестовые объекты:<br>
+                    <code style="background: #f0f4f8; padding: 2px 4px; border-radius: 3px; font-size: 12px; display: block; margin-top: 4px;">
+                        obj1 = { a: 1, b: 2 }<br>
+                        obj2 = { a: 1, b: 2 }<br>
+                        obj3 = { a: 1, b: 3 }
+                    </code>
+                </p>
+                <button onclick="runIsEqual()">Проверить тестовые объекты</button>
+                <div class="result" id="res-t18">—</div>
+            </div>
+
+            <!-- Задача 4 -->
+            <div class="lab-card">
+                <h3>4. Удаление свойства</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.4;">
+                    Тестовый объект:<br>
+                    <code style="background: #f0f4f8; padding: 2px 4px; border-radius: 3px; font-size: 12px;">
+                        { name: "Kate", age: 20, city: "Minsk" }
+                    </code>
+                </p>
+                <input type="text" id="t19-key" placeholder="Ключ для удаления (например, city)">
+                <button onclick="runRemoveKey()">Удалить</button>
+                <div class="result" id="res-t19">—</div>
+            </div>
+
+            <!-- Задача 5 -->
+            <div class="lab-card">
+                <h3>5. Проверка значения свойства</h3>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.4;">
+                    Тестовый объект:<br>
+                    <code style="background: #f0f4f8; padding: 2px 4px; border-radius: 3px; font-size: 12px;">
+                        { name: "Kate", age: 20, city: "Minsk" }
+                    </code>
+                </p>
+                <div class="input-group">
+                    <input type="text" id="t20-key" placeholder="Ключ">
+                    <input type="text" id="t20-val" placeholder="Значение">
+                </div>
+                <button onclick="runIsValueEqual()">Проверить</button>
+                <div class="result" id="res-t20">—</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 5: МАССИВЫ -->
+        <h2 class="block-title">Блок 5: Массивы</h2>
+        <div class="labs">
+            <div class="lab-card">
+                <h3>1. Создание массива из чисел</h3>
+                <div class="input-group">
+                    <input type="number" id="t21-start" placeholder="Start">
+                    <input type="number" id="t21-end" placeholder="End">
+                </div>
+                <button onclick="runCreateArray()">Создать</button>
+                <div class="result" id="res-t21">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>2. Проверка элемента в массиве</h3>
+                <div class="input-group">
+                    <input type="text" id="t22-arr" placeholder="Массив (1, 2, 3)">
+                    <input type="text" id="t22-el" placeholder="Элемент">
+                </div>
+                <button onclick="runContainsElement()">Проверить</button>
+                <div class="result" id="res-t22">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>3. Длина массива</h3>
+                <input type="text" id="t23-arr" placeholder="Массив (a, b, c)">
+                <button onclick="runGetLength()">Узнать длину</button>
+                <div class="result" id="res-t23">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>4. Добавление элемента в конец</h3>
+                <div class="input-group">
+                    <input type="text" id="t24-arr" placeholder="Массив (1, 2)">
+                    <input type="text" id="t24-el" placeholder="Элемент">
+                </div>
+                <button onclick="runAddToEnd()">Добавить</button>
+                <div class="result" id="res-t24">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>5. Получение последнего элемента</h3>
+                <input type="text" id="t25-arr" placeholder="Массив (1, 2, 3)">
+                <button onclick="runGetLastElement()">Показать</button>
+                <div class="result" id="res-t25">—</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 6: FOREACH -->
+        <h2 class="block-title">Блок 6: forEach (вывод в консоль + результат)</h2>
+        <div class="labs">
+            <div class="lab-card">
+                <h3>1. Вывод всех элементов</h3>
+                <input type="text" id="t26-arr" placeholder="Массив (1, 2, 3)">
+                <button onclick="runLogElements()">Вывести</button>
+                <div class="result" id="res-t26">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>2. Сумма чисел массива</h3>
+                <input type="text" id="t27-arr" placeholder="Массив (1, 2, 3)">
+                <button onclick="runSumArray()">Посчитать</button>
+                <div class="result" id="res-t27">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>3. Строки в верхний регистр</h3>
+                <input type="text" id="t28-arr" placeholder="Массив (яблоко, банан)">
+                <button onclick="runToUpperCaseArray()">Преобразовать</button>
+                <div class="result" id="res-t28">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>4. Подсчёт отрицательных чисел</h3>
+                <input type="text" id="t29-arr" placeholder="Массив (5, -2, -8, 3)">
+                <button onclick="runCountNegatives()">Посчитать</button>
+                <div class="result" id="res-t29">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>5. Проверка чётных чисел</h3>
+                <input type="text" id="t30-arr" placeholder="Массив (1, 2, 3, 4)">
+                <button onclick="runLogEven()">Вывести чётные</button>
+                <div class="result" id="res-t30">—</div>
+            </div>
+        </div>
+
+        <!-- БЛОК 7: MAP -->
+        <h2 class="block-title">Блок 7: map (возврат нового массива)</h2>
+        <div class="labs">
+            <div class="lab-card">
+                <h3>1. Квадраты чисел</h3>
+                <input type="text" id="t31-arr" placeholder="Массив (1, 2, 3)">
+                <button onclick="runSquareNumbers()">Возвести в квадрат</button>
+                <div class="result" id="res-t31">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>2. Удвоение элементов</h3>
+                <input type="text" id="t32-arr" placeholder="Массив (1, 2, 3)">
+                <button onclick="runDoubleElements()">Удвоить</button>
+                <div class="result" id="res-t32">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>3. Извлечение первых букв</h3>
+                <input type="text" id="t33-arr" placeholder="Массив (Яблоко, Банан)">
+                <button onclick="runGetFirstLetters()">Извлечь</button>
+                <div class="result" id="res-t33">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>4. Добавление префикса</h3>
+                <div class="input-group">
+                    <input type="text" id="t34-arr" placeholder="Массив (кот, пёс)">
+                    <input type="text" id="t34-prefix" placeholder="Префикс">
+                </div>
+                <button onclick="runAddPrefix()">Добавить</button>
+                <div class="result" id="res-t34">—</div>
+            </div>
+            <div class="lab-card">
+                <h3>5. Приведение чисел к строкам</h3>
+                <input type="text" id="t35-arr" placeholder="Массив (1, 2, 3)">
+                <button onclick="runNumbersToStrings()">Преобразовать</button>
+                <div class="result" id="res-t35">—</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 — Лабораторная работа №7
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="interactions.js"></script>
+</body>
+</html>

@@ -154,7 +154,7 @@ body {
         background-color: #9c653a;
         transform: translateY(-4px) scale(1.05);
         box-shadow: 0 12px 25px rgba(184, 124, 76, 0.4);
-        animation: none; /* чтобы пульсация не мешала магнитному эффекту */
+        animation: none;
     }
 
     .cta-button:active {
@@ -208,7 +208,6 @@ body {
     letter-spacing: 1px;
 }
 
-/* Иконка фотоаппарата */
 .camera-icon {
     position: absolute;
     bottom: 20px;
@@ -235,7 +234,6 @@ body {
     }
 }
 
-/* Декоративное пятно за фото */
 .hero-image::before {
     content: '';
     position: absolute;
@@ -396,7 +394,6 @@ footer {
     letter-spacing: 1px;
 }
 
-/* Flexbox для карточек */
 .cards-wrapper {
     display: flex;
     flex-direction: row;
@@ -406,7 +403,6 @@ footer {
     align-items: flex-start;
 }
 
-/* Карточка достижения */
 .achievement-card {
     background-color: #ffffff;
     color: #2b2b2b;
@@ -443,7 +439,6 @@ footer {
     flex-grow: 1;
 }
 
-/* Кнопка внутри карточки (пружинистая) */
 .card-btn {
     display: inline-block;
     padding: 10px 25px;
@@ -468,7 +463,6 @@ footer {
         transform: translateY(2px) scale(0.96);
     }
 
-/* Ripple-эффект */
 .ripple {
     position: absolute;
     border-radius: 50%;
@@ -485,7 +479,6 @@ footer {
     }
 }
 
-/* --- Достижения: аккордеон на details/summary --- */
 .achievement-card[open] {
     transform: translateY(-4px);
 }
@@ -577,14 +570,12 @@ footer {
     font-size: 1.05rem;
 }
 
-/* CSS Grid */
 .tech-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 25px;
 }
 
-/* Карточка технологии (pop-in + подпрыгивающая иконка) */
 .tech-card {
     background: #ffffff;
     border-radius: 15px;
@@ -719,7 +710,7 @@ footer {
         padding-top: 40px;
     }
 
-/* --- Блок деталей достижений (для обратной совместимости) --- */
+/* --- Блок деталей достижений --- */
 .details-section {
     background-color: #faf8f5;
     padding: 60px 20px;
@@ -764,6 +755,103 @@ footer {
     .back-btn:hover {
         border-color: #5c8d89;
     }
+
+/* --- Плавающая нижняя навигация --- */
+.floating-nav {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    z-index: 1000;
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    pointer-events: none;
+}
+
+    .floating-nav.visible {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+.floating-nav-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.nav-indicator {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    height: calc(100% - 16px);
+    background-color: #b87c4c;
+    border-radius: 40px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
+    opacity: 0;
+}
+
+.nav-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    text-decoration: none;
+    color: #5a5a5a;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 40px;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+    transition: transform 0.3s ease;
+}
+
+.nav-label {
+    display: none;
+}
+
+.nav-item.active {
+    color: #ffffff;
+}
+
+    .nav-item.active .nav-icon {
+        transform: scale(1.1);
+    }
+
+    .nav-item.active .nav-label {
+        display: block;
+        font-size: 0.7rem;
+        animation: fadeIn 0.3s ease;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 /* --- Адаптивность --- */
 @media (max-width: 900px) {
@@ -848,6 +936,19 @@ footer {
     .tech-card {
         padding: 25px 20px;
     }
+
+    .floating-nav-inner {
+        gap: 2px;
+        padding: 6px;
+    }
+
+    .nav-item {
+        padding: 6px 12px;
+    }
+
+        .nav-item.active .nav-label {
+            font-size: 0.65rem;
+        }
 }
 
 /* --- Уважение к prefers-reduced-motion --- */

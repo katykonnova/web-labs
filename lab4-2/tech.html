@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<script src="script.js"></script>
 <body>
 
     <header class="header">
@@ -87,5 +86,30 @@
         <p>© 2024 Екатерина. Создано с любовью к чистому коду.</p>
     </footer>
 
+    <!-- Плавающая навигация -->
+    <nav class="floating-nav" id="floatingNav">
+        <div class="floating-nav-inner">
+            <div class="nav-indicator" id="navIndicator"></div>
+
+            <a href="index.html" class="nav-item" data-page="index">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Главная</span>
+            </a>
+            <a href="achievements.html" class="nav-item" data-page="achievements">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Достижения</span>
+            </a>
+            <a href="tech.html" class="nav-item" data-page="tech">
+                <span class="nav-icon">🛠️</span>
+                <span class="nav-label">Технологии</span>
+            </a>
+            <a href="index.html#contacts" class="nav-item" data-page="contacts">
+                <span class="nav-icon">✉️</span>
+                <span class="nav-label">Контакты</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
 </body>
 </html>
