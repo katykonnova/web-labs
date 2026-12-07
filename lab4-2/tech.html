@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Технологии — Екатерина</title>
-    <meta name="description" content="Технологии и увлечения Екатерины: HTML, CSS, JavaScript, Figma, фотография, скрипка, рисование, ЗОЖ.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,8 +11,20 @@
 </head>
 <body>
 
+    <div class="bg-waves">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="none">
+            <path class="wave-path wave-1" d="M-100,400 C300,200 600,600 1540,300" fill="none" stroke="currentColor" stroke-width="2" />
+            <path class="wave-path wave-2" d="M-100,500 C400,300 800,700 1540,400" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path class="wave-path wave-3" d="M-100,300 C200,100 700,500 1540,200" fill="none" stroke="currentColor" stroke-width="1" />
+        </svg>
+    </div>
+    <img src="feather.png" class="bg-giant-feather" id="giantFeather" alt="" aria-hidden="true">
+
     <header class="header">
-        <nav aria-label="Основная навигация">
+        <a href="index.html" class="logo-link" aria-label="На главную">
+            <img src="logo.png" alt="Феникс" class="site-logo">
+        </a>
+        <nav aria-label="Основная навигация" class="desktop-nav">
             <ul class="nav-links">
                 <li><a href="index.html">Главная</a></li>
                 <li><a href="achievements.html">Достижения</a></li>
@@ -21,6 +32,26 @@
                 <li><a href="index.html#contacts">Контакты</a></li>
             </ul>
         </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="fullscreen-menu" id="fullscreenMenu">
+            <div class="menu-inner">
+                <div class="menu-logo">
+                    <img src="logo.png" alt="Феникс" class="site-logo-menu">
+                    <p class="menu-motto">Стремись · Создавай · Светись</p>
+                </div>
+                <nav class="menu-nav">
+                    <ul>
+                        <li><a href="index.html" class="menu-link">Главная</a></li>
+                        <li><a href="achievements.html" class="menu-link">Достижения</a></li>
+                        <li><a href="tech.html" class="menu-link">Технологии</a></li>
+                        <li><a href="index.html#contacts" class="menu-link">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <main class="page-main">
@@ -35,43 +66,36 @@
                         <h3>HTML5</h3>
                         <p>Семантическая разметка, доступность и структура документа.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">🎨</div>
                         <h3>CSS3</h3>
                         <p>Flexbox, Grid, анимации и оформление интерфейсов.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">⚡</div>
                         <h3>JavaScript</h3>
                         <p>Интерактивность, работа с DOM и базовая логика.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">🖌️</div>
                         <h3>Figma</h3>
                         <p>Читаю макеты, работаю с компонентами и дизайн-токенами.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">📸</div>
                         <h3>Фотография</h3>
                         <p>Композиция, свет и обработка — для визуального контента.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">🎻</div>
                         <h3>Скрипка</h3>
                         <p>Музыка учит терпению, слуху и тонкой работе с деталями.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">✏️</div>
                         <h3>Рисование</h3>
                         <p>Развиваю чувство цвета, композиции и насмотренность.</p>
                     </article>
-
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">🌿</div>
                         <h3>ЗОЖ &amp; баланс</h3>
@@ -86,30 +110,8 @@
         <p>© 2024 Екатерина. Создано с любовью к чистому коду.</p>
     </footer>
 
-    <!-- Плавающая навигация -->
-    <nav class="floating-nav" id="floatingNav">
-        <div class="floating-nav-inner">
-            <div class="nav-indicator" id="navIndicator"></div>
-
-            <a href="index.html" class="nav-item" data-page="index">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-label">Главная</span>
-            </a>
-            <a href="achievements.html" class="nav-item" data-page="achievements">
-                <span class="nav-icon">🏆</span>
-                <span class="nav-label">Достижения</span>
-            </a>
-            <a href="tech.html" class="nav-item" data-page="tech">
-                <span class="nav-icon">🛠️</span>
-                <span class="nav-label">Технологии</span>
-            </a>
-            <a href="index.html#contacts" class="nav-item" data-page="contacts">
-                <span class="nav-icon">✉️</span>
-                <span class="nav-label">Контакты</span>
-            </a>
-        </div>
-    </nav>
-
+    <div id="fireflies-container"></div>
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх">↑</button>
     <script src="script.js"></script>
 </body>
 </html>

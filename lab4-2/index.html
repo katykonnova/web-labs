@@ -12,8 +12,23 @@
 </head>
 <body>
 
+    <!-- Фон: Волны -->
+    <div class="bg-waves">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="none">
+            <path class="wave-path wave-1" d="M-100,400 C300,200 600,600 1540,300" fill="none" stroke="currentColor" stroke-width="2" />
+            <path class="wave-path wave-2" d="M-100,500 C400,300 800,700 1540,400" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path class="wave-path wave-3" d="M-100,300 C200,100 700,500 1540,200" fill="none" stroke="currentColor" stroke-width="1" />
+        </svg>
+    </div>
+
+    <!-- Огромное перо на фоне -->
+    <img src="feather.png" class="bg-giant-feather" id="giantFeather" alt="" aria-hidden="true">
+
     <header class="header">
-        <nav aria-label="Основная навигация">
+        <a href="index.html" class="logo-link" aria-label="На главную">
+            <img src="logo.png" alt="Феникс" class="site-logo">
+        </a>
+        <nav aria-label="Основная навигация" class="desktop-nav">
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Главная</a></li>
                 <li><a href="achievements.html">Достижения</a></li>
@@ -21,10 +36,29 @@
                 <li><a href="#contacts">Контакты</a></li>
             </ul>
         </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="fullscreen-menu" id="fullscreenMenu">
+            <div class="menu-inner">
+                <div class="menu-logo">
+                    <img src="logo.png" alt="Феникс" class="site-logo-menu">
+                    <p class="menu-motto">Стремись · Создавай · Светись</p>
+                </div>
+                <nav class="menu-nav">
+                    <ul>
+                        <li><a href="index.html" class="menu-link">Главная</a></li>
+                        <li><a href="achievements.html" class="menu-link">Достижения</a></li>
+                        <li><a href="tech.html" class="menu-link">Технологии</a></li>
+                        <li><a href="#contacts" class="menu-link">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <main>
-        <!-- Hero -->
         <section class="hero" id="about">
             <div class="hero-content">
                 <h1 class="fade-in-up">Привет! Я Екатерина</h1>
@@ -32,7 +66,6 @@
                 <p class="hero-text fade-in-up delay-2">
                     По соционике я — Дюма: ценю уют, гармонию и людей вокруг. Пишу код на HTML, CSS, JS и ловлю моменты в объектив. Веб-разработка и фотография — два способа показать миру свою эстетику.
                 </p>
-
                 <ul class="skills fade-in-up delay-3">
                     <li>HTML5</li>
                     <li>CSS3</li>
@@ -40,7 +73,6 @@
                     <li>Photography</li>
                     <li>ЗОЖ</li>
                 </ul>
-
                 <a href="https://t.me/KKaterinnka" target="_blank" rel="noopener noreferrer" class="cta-button fade-in-up delay-4">
                     ✈️ Написать в Telegram
                 </a>
@@ -48,14 +80,14 @@
 
             <figure class="hero-image fade-in-up delay-3">
                 <div class="image-wrapper">
-                    <img src="italy.jpg" alt="Екатерина на фоне фонтана Треви в Риме">
+                    <img src="wings.png" alt="Крылья феникса" class="hero-wings" aria-hidden="true">
+                    <img src="italy.jpg" alt="Екатерина на фоне фонтана Треви в Риме" class="main-photo">
                     <span class="camera-icon" aria-hidden="true">📷</span>
                 </div>
                 <figcaption>Ловлю моменты · Рим</figcaption>
             </figure>
         </section>
 
-        <!-- Превью разделов -->
         <section class="preview-section">
             <div class="preview-container">
                 <h2 class="section-title dark">Что здесь есть</h2>
@@ -66,7 +98,6 @@
                         <p>Первые шаги в вебе, моменты Италии и поиск баланса.</p>
                         <a href="achievements.html" class="card-btn">Смотреть</a>
                     </article>
-
                     <article class="preview-card">
                         <div class="tech-icon" aria-hidden="true">🛠️</div>
                         <h3>Технологии</h3>
@@ -77,17 +108,6 @@
             </div>
         </section>
 
-        <!-- Бегущая строка -->
-        <aside class="marquee" aria-hidden="true">
-            <div class="marquee-content">
-                <span>Веб-разработка</span> <span>•</span> <span>Фотография</span> <span>•</span> <span>Дизайн</span> <span>•</span> <span>Творчество</span> <span>•</span>
-                <span>Веб-разработка</span> <span>•</span> <span>Фотография</span> <span>•</span> <span>Дизайн</span> <span>•</span> <span>Творчество</span> <span>•</span>
-                <span>Веб-разработка</span> <span>•</span> <span>Фотография</span> <span>•</span> <span>Дизайн</span> <span>•</span> <span>Творчество</span> <span>•</span>
-                <span>Веб-разработка</span> <span>•</span> <span>Фотография</span> <span>•</span> <span>Дизайн</span> <span>•</span> <span>Творчество</span> <span>•</span>
-            </div>
-        </aside>
-
-        <!-- Контакты -->
         <section id="contacts" class="contacts">
             <h2>Давай знакомиться!</h2>
             <p>Открыта к интересным проектам, стажировкам и просто теплому общению.</p>
@@ -102,29 +122,10 @@
         <p>© 2024 Екатерина. Создано с любовью к чистому коду.</p>
     </footer>
 
-    <!-- Плавающая навигация -->
-    <nav class="floating-nav" id="floatingNav">
-        <div class="floating-nav-inner">
-            <div class="nav-indicator" id="navIndicator"></div>
-
-            <a href="index.html" class="nav-item" data-page="index">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-label">Главная</span>
-            </a>
-            <a href="achievements.html" class="nav-item" data-page="achievements">
-                <span class="nav-icon">🏆</span>
-                <span class="nav-label">Достижения</span>
-            </a>
-            <a href="tech.html" class="nav-item" data-page="tech">
-                <span class="nav-icon">🛠️</span>
-                <span class="nav-label">Технологии</span>
-            </a>
-            <a href="index.html#contacts" class="nav-item" data-page="contacts">
-                <span class="nav-icon">✉️</span>
-                <span class="nav-label">Контакты</span>
-            </a>
-        </div>
-    </nav>
+    <!-- ЕДИНСТВЕННЫЙ контейнер для перьев -->
+    <div id="fireflies-container"></div>
+    <!-- ЕДИНСТВЕННАЯ кнопка Наверх -->
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх">↑</button>
 
     <script src="script.js"></script>
 </body>
