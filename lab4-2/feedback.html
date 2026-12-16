@@ -93,120 +93,117 @@
 
     <!-- Скрипт загрузки отзывов из CSV -->
     <script>
-        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSQqVVo47Pok_wRtXG8Z_pLu2CK2FRm1zLDpETHMEeZnFwZhmBshFzI9m-1bcelq_ZhJe04Bu6ynVbT/pub?output=csv';
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSQqVVo47Pok_wRtXG8Z_pLu2CK2FRm1zLDpETHMEeZnFwZhmBshFzI9m-1bcelq_ZhJe04Bu6ynVbT/pub?output=csv';
 
-        // Простой парсер CSV (учитывает кавычки и переносы строк внутри ячеек)
-        function parseCSV(text) {
-            const rows = [];
-            let row = [];
-            let current = '';
-            let inQuotes = false;
+    function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let current = '';
+        let inQuotes = false;
 
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const next = text[i + 1];
+        for (let i = 0; i < text.length; i++) {
+            const char = text[i];
+            const next = text[i + 1];
 
-                if (inQuotes) {
-                    if (char === '"' && next === '"') {
-                        current += '"';
-                        i++;
-                    } else if (char === '"') {
-                        inQuotes = false;
-                    } else {
-                        current += char;
-                    }
+            if (inQuotes) {
+                if (char === '"' && next === '"') {
+                    current += '"';
+                    i++;
+                } else if (char === '"') {
+                    inQuotes = false;
                 } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === ',') {
-                        row.push(current);
-                        current = '';
-                    } else if (char === '\n') {
-                        row.push(current);
-                        rows.push(row);
-                        row = [];
-                        current = '';
-                    } else if (char === '\r') {
-                        // игнорируем
-                    } else {
-                        current += char;
-                    }
+                    current += char;
+                }
+            } else {
+                if (char === '"') {
+                    inQuotes = true;
+                } else if (char === ',') {
+                    row.push(current);
+                    current = '';
+                } else if (char === '\n') {
+                    row.push(current);
+                    rows.push(row);
+                    row = [];
+                    current = '';
+                } else if (char !== '\r') {
+                    current += char;
                 }
             }
-            if (current !== '' || row.length > 0) {
-                row.push(current);
-                rows.push(row);
+        }
+        if (current !== '' || row.length > 0) {
+            row.push(current);
+            rows.push(row);
+        }
+        return rows;
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    async function loadReviews() {
+        const container = document.getElementById('reviewsGrid');
+        try {
+            const response = await fetch(SHEET_CSV_URL);
+            if (!response.ok) throw new Error('Ошибка загрузки');
+            let csvText = await response.text();
+            csvText = csvText.replace(/^\uFEFF/, '');
+
+            const rows = parseCSV(csvText);
+            console.log('Строки CSV:', rows);
+
+            if (rows.length < 2) {
+                container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Пока нет отзывов. Будь первым!</p>';
+                return;
             }
-            return rows;
+
+            const headers = rows[0].map(h => h.trim().toLowerCase());
+            console.log('Заголовки CSV:', headers);
+
+            const idxName = headers.findIndex(h => h === 'name' || h.includes('имя') || h.includes('зовут'));
+            const idxRole = headers.findIndex(h => h === 'role' || h.includes('кто'));
+            const idxMessage = headers.findIndex(h => h === 'message' || h.includes('отзыв') || h.includes('думаешь') || h.includes('сообщ'));
+            const idxRating = headers.findIndex(h => h === 'rating' || h.includes('оцен'));
+
+            container.innerHTML = '';
+
+            rows.slice(1).forEach(row => {
+                if (row.every(cell => !cell.trim())) return;
+
+                const name = (idxName >= 0 ? row[idxName] : row[1]) || 'Аноним';
+                const role = (idxRole >= 0 ? row[idxRole] : 'гость') || 'гость';
+                const message = (idxMessage >= 0 ? row[idxMessage] : row[2]) || '';
+                const ratingRaw = parseInt(idxRating >= 0 ? row[idxRating] : 5) || 5;
+                const rating = Math.min(5, Math.max(1, ratingRaw));
+                const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+                const card = document.createElement('article');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div class="review-header">
+                        <span class="review-avatar">${escapeHtml((name.trim().charAt(0) || 'А').toUpperCase())}</span>
+                        <div>
+                            <h3 class="review-author">${escapeHtml(name.trim())}</h3>
+                            <p class="review-role">${escapeHtml(role.trim())}</p>
+                        </div>
+                        <div class="review-stars">${stars}</div>
+                    </div>
+                    <p class="review-text">${escapeHtml(message.trim())}</p>
+                `;
+                container.appendChild(card);
+            });
+        } catch (err) {
+            console.error('Ошибка:', err);
+            container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Не удалось загрузить отзывы 😔</p>';
         }
+    }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        async function loadReviews() {
-            const container = document.getElementById('reviewsGrid');
-            try {
-                const response = await fetch(SHEET_CSV_URL);
-                if (!response.ok) throw new Error('Ошибка загрузки');
-                let csvText = await response.text();
-                csvText = csvText.replace(/^\uFEFF/, ''); // убираем BOM, если есть
-
-                const rows = parseCSV(csvText);
-
-                if (rows.length < 2) {
-                    container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Пока нет отзывов. Будь первым!</p>';
-                    return;
-                }
-
-                const headers = rows[0].map(h => h.trim().toLowerCase());
-                console.log('Заголовки CSV:', headers);
-
-                // Ищем индексы по ключевым словам
-                const idxName = headers.findIndex(h => h.includes('имя') || h.includes('name') || h.includes('зовут'));
-                const idxRole = headers.findIndex(h => h.includes('кто') || h.includes('role'));
-                const idxMessage = headers.findIndex(h => h.includes('отзыв') || h.includes('сообщ') || h.includes('думаешь') || h.includes('message'));
-                const idxRating = headers.findIndex(h => h.includes('оцен') || h.includes('rating'));
-
-                container.innerHTML = '';
-
-                rows.slice(1).forEach(row => {
-                    if (row.length < 2) return;
-
-                    const name = (idxName >= 0 ? row[idxName] : row[1]) || 'Аноним';
-                    const role = (idxRole >= 0 ? row[idxRole] : 'гость') || 'гость';
-                    const message = (idxMessage >= 0 ? row[idxMessage] : row[2]) || '';
-                    const ratingRaw = parseInt(idxRating >= 0 ? row[idxRating] : 5) || 5;
-                    const rating = Math.min(5, Math.max(1, ratingRaw));
-                    const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-
-                    const card = document.createElement('article');
-                    card.className = 'review-card';
-                    card.innerHTML = `
-                            <div class="review-header">
-                                <span class="review-avatar">${escapeHtml(name.trim().charAt(0).toUpperCase())}</span>
-                                <div>
-                                    <h3 class="review-author">${escapeHtml(name.trim())}</h3>
-                                    <p class="review-role">${escapeHtml(role.trim())}</p>
-                                </div>
-                                <div class="review-stars">${stars}</div>
-                            </div>
-                            <p class="review-text">${escapeHtml(message.trim())}</p>
-                        `;
-                    container.appendChild(card);
-                });
-            } catch (err) {
-                console.error('Ошибка:', err);
-                container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Не удалось загрузить отзывы 😔</p>';
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', loadReviews);
+    document.addEventListener('DOMContentLoaded', loadReviews);
     </script>
 </body>
 </html>
