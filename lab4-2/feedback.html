@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь — Екатерина</title>
+    <meta name="description" content="Оставьте отзыв о сайте-визитке Екатерины.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Фон: Волны -->
+    <div class="bg-waves">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="none">
+            <path class="wave-path wave-1" d="M-100,400 C300,200 600,600 1540,300" fill="none" stroke="currentColor" stroke-width="2" />
+            <path class="wave-path wave-2" d="M-100,500 C400,300 800,700 1540,400" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path class="wave-path wave-3" d="M-100,300 C200,100 700,500 1540,200" fill="none" stroke="currentColor" stroke-width="1" />
+        </svg>
+    </div>
+    <img src="feather.png" class="bg-giant-feather" id="giantFeather" alt="" aria-hidden="true">
+
+    <header class="header">
+        <a href="index.html" class="logo-link" aria-label="На главную">
+            <img src="logo.png" alt="Феникс" class="site-logo">
+        </a>
+        <nav aria-label="Основная навигация" class="desktop-nav">
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="achievements.html">Достижения</a></li>
+                <li><a href="tech.html">Технологии</a></li>
+                <li><a href="feedback.html" class="active">Отзывы</a></li>
+                <li><a href="index.html#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">🌙</button>
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="fullscreen-menu" id="fullscreenMenu">
+            <div class="menu-inner">
+                <div class="menu-logo">
+                    <img src="logo.png" alt="Феникс" class="site-logo-menu">
+                    <p class="menu-motto">Стремись · Создавай · Светись</p>
+                </div>
+                <nav class="menu-nav">
+                    <ul>
+                        <li><a href="index.html" class="menu-link">Главная</a></li>
+                        <li><a href="achievements.html" class="menu-link">Достижения</a></li>
+                        <li><a href="tech.html" class="menu-link">Технологии</a></li>
+                        <li><a href="feedback.html" class="menu-link">Отзывы</a></li>
+                        <li><a href="index.html#contacts" class="menu-link">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="feedback-section">
+            <div class="feedback-container">
+                <h1 class="section-title">Обратная связь</h1>
+                <p class="feedback-subtitle">Поделись впечатлением о сайте или напиши мне напрямую</p>
+
+                <!-- Кнопка перехода на Google Форму -->
+                <div style="text-align:center; margin: 30px 0 60px;">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdlcT6Gx0wZhyth8y28zgnNZ-LHIkYXp3yFalh0hlMFvyH2kg/viewform?usp=publish-editor"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="cta-button">
+                        ✍️ Оставить отзыв
+                    </a>
+                </div>
+
+                <!-- ОТЗЫВЫ (автоматическая загрузка из Google Таблицы через CSV) -->
+                <h2 class="section-title reviews-title">Отзывы</h2>
+                <div class="reviews-grid" id="reviewsGrid">
+                    <p style="text-align:center; color:var(--text-muted);">Загрузка отзывов...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Екатерина. Создано с любовью к чистому коду.</p>
+    </footer>
+
+    <div id="fireflies-container"></div>
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх">↑</button>
+    <script src="script.js"></script>
+
+    <!-- Скрипт загрузки отзывов из CSV -->
+    <script>
+        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSQqVVo47Pok_wRtXG8Z_pLu2CK2FRm1zLDpETHMEeZnFwZhmBshFzI9m-1bcelq_ZhJe04Bu6ynVbT/pub?output=csv';
+
+        // Простой парсер CSV (учитывает кавычки и переносы строк внутри ячеек)
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let current = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const next = text[i + 1];
+
+                if (inQuotes) {
+                    if (char === '"' && next === '"') {
+                        current += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        current += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(current);
+                        current = '';
+                    } else if (char === '\n') {
+                        row.push(current);
+                        rows.push(row);
+                        row = [];
+                        current = '';
+                    } else if (char === '\r') {
+                        // игнорируем
+                    } else {
+                        current += char;
+                    }
+                }
+            }
+            if (current !== '' || row.length > 0) {
+                row.push(current);
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        async function loadReviews() {
+            const container = document.getElementById('reviewsGrid');
+            try {
+                const response = await fetch(SHEET_CSV_URL);
+                if (!response.ok) throw new Error('Ошибка загрузки');
+                let csvText = await response.text();
+                csvText = csvText.replace(/^\uFEFF/, ''); // убираем BOM, если есть
+
+                const rows = parseCSV(csvText);
+
+                if (rows.length < 2) {
+                    container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Пока нет отзывов. Будь первым!</p>';
+                    return;
+                }
+
+                const headers = rows[0].map(h => h.trim().toLowerCase());
+                console.log('Заголовки CSV:', headers);
+
+                // Ищем индексы по ключевым словам
+                const idxName = headers.findIndex(h => h.includes('имя') || h.includes('name') || h.includes('зовут'));
+                const idxRole = headers.findIndex(h => h.includes('кто') || h.includes('role'));
+                const idxMessage = headers.findIndex(h => h.includes('отзыв') || h.includes('сообщ') || h.includes('думаешь') || h.includes('message'));
+                const idxRating = headers.findIndex(h => h.includes('оцен') || h.includes('rating'));
+
+                container.innerHTML = '';
+
+                rows.slice(1).forEach(row => {
+                    if (row.length < 2) return;
+
+                    const name = (idxName >= 0 ? row[idxName] : row[1]) || 'Аноним';
+                    const role = (idxRole >= 0 ? row[idxRole] : 'гость') || 'гость';
+                    const message = (idxMessage >= 0 ? row[idxMessage] : row[2]) || '';
+                    const ratingRaw = parseInt(idxRating >= 0 ? row[idxRating] : 5) || 5;
+                    const rating = Math.min(5, Math.max(1, ratingRaw));
+                    const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+                    const card = document.createElement('article');
+                    card.className = 'review-card';
+                    card.innerHTML = `
+                            <div class="review-header">
+                                <span class="review-avatar">${escapeHtml(name.trim().charAt(0).toUpperCase())}</span>
+                                <div>
+                                    <h3 class="review-author">${escapeHtml(name.trim())}</h3>
+                                    <p class="review-role">${escapeHtml(role.trim())}</p>
+                                </div>
+                                <div class="review-stars">${stars}</div>
+                            </div>
+                            <p class="review-text">${escapeHtml(message.trim())}</p>
+                        `;
+                    container.appendChild(card);
+                });
+            } catch (err) {
+                console.error('Ошибка:', err);
+                container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Не удалось загрузить отзывы 😔</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadReviews);
+    </script>
+</body>
+</html>
