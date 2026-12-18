@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Достижения — Екатерина</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,5 +114,33 @@
     <div id="fireflies-container"></div>
     <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх">↑</button>
     <script src="script.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Скрываем контент карточек при загрузке
+            $('.achievement-card .card-details').hide();
+
+            $('.achievement-card summary').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const $card = $(this).closest('.achievement-card');
+                const $details = $card.find('.card-details');
+
+                if ($card.hasClass('is-open')) {
+                    // Закрываем: убираем атрибут open ПОСЛЕ анимации
+                    $details.stop(true, true).slideUp(300, function () {
+                        $card.removeAttr('open');
+                        $card.removeClass('is-open');
+                    });
+                } else {
+                    // Открываем: ДОБАВЛЯЕМ атрибут open ДО анимации,
+                    // иначе браузер скроет содержимое
+                    $card.attr('open', 'open');
+                    $card.addClass('is-open');
+                    $details.stop(true, true).slideDown(300);
+                }
+            });
+        });
+    </script>
 </body>
 </html>

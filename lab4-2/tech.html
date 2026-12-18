@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Технологии — Екатерина</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,7 +62,10 @@
             <div class="tech-container">
                 <h1 class="section-title">Технологии, которыми я владею</h1>
                 <p class="tech-subtitle">Инструменты и увлечения, которые помогают мне создавать и вдохновляться</p>
-
+                <div class="tech-search-wrapper" style="margin-bottom: 20px; text-align: center;">
+                    <input type="text" id="techSearch" placeholder="🔍 Поиск технологии..."
+                           style="padding: 10px 16px; border-radius: 10px; border: 1px solid #ccc; width: 300px; font-size: 1rem;">
+                </div>
                 <div class="tech-grid">
                     <article class="tech-card">
                         <div class="tech-icon" aria-hidden="true">🌐</div>
@@ -115,5 +119,22 @@
     <div id="fireflies-container"></div>
     <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх">↑</button>
     <script src="script.js"></script>
+    <script>
+$(document).ready(function () {
+    $('#techSearch').on('input', function () {
+        const query = $(this).val().toLowerCase().trim();
+
+        $('.tech-card').each(function () {
+            const text = $(this).text().toLowerCase();
+
+            if (text.includes(query)) {
+                $(this).stop(true, true).fadeIn(200);
+            } else {
+                $(this).stop(true, true).fadeOut(200);
+            }
+        });
+    });
+});
+</script>
 </body>
 </html>

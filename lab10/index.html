@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная №10 — jQuery</title>
+    <!-- Подключаем jQuery через CDN (Google) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .block {
+            margin-bottom: 50px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .even {
+            background-color: #d3d3d3;
+        }
+        /* серый */
+        .odd {
+            background-color: #ffffff;
+        }
+        /* белый */
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        li {
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        input {
+            padding: 6px;
+            margin: 5px 0;
+            display: block;
+        }
+
+        .error-border {
+            border: 2px solid red;
+        }
+
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #greeting {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #0f4c45;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="page-title">Лабораторная работа №10</h1>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div class="block">
+        <h2>Задание 1 — Селекторы и манипуляции</h2>
+        <ul id="todo-list">
+            <li>Сделать лабораторную</li>
+            <li>Погулять с собакой</li>
+            <li>Купить продукты</li>
+            <li>Позвонить маме</li>
+        </ul>
+        <button id="btnTask1">Выполнить манипуляции</button>
+    </div>
+
+    <!-- ЗАДАНИЕ 2 -->
+    <div class="block">
+        <h2>Задание 2 — События и формы</h2>
+        <form id="myForm">
+            <label>Имя:</label>
+            <input type="text" id="nameInput" placeholder="Введите имя">
+
+            <label>Пароль:</label>
+            <input type="password" id="passInput" placeholder="Введите пароль">
+
+            <button type="submit" id="submitBtn">Отправить</button>
+        </form>
+        <div id="greeting"></div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#btnTask1').on('click', function () {
+                // 1. Меняем текст заголовка страницы
+                $('#page-title').text('jQuery работает! 🎉');
+
+                // 2. Красим элементы списка: нечётные по счёту (индексы 0, 2) -> белый (.odd),
+                //    чётные по счёту (индексы 1, 3) -> серый (.even)
+                $('#todo-list li').each(function (index) {
+                    if (index % 2 === 0) {
+                        $(this).removeClass('even').addClass('odd');
+                    } else {
+                        $(this).removeClass('odd').addClass('even');
+                    }
+                });
+
+                // 3. Добавляем новый пункт в конец списка
+                $('#todo-list').append('<li>Изучить jQuery</li>');
+            });
+        });
+
+        // --- ЗАДАНИЕ 2 ---
+
+        // 1. Проверка поля "Имя" при потере фокуса (blur)
+        $('#nameInput').on('blur', function () {
+            if ($(this).val().trim() === '') {
+                $(this).addClass('error-border');   // пустое -> красная рамка
+            } else {
+                $(this).removeClass('error-border'); // не пустое -> убираем рамку
+            }
+        });
+
+        // 2. Отправка формы без перезагрузки страницы
+        $('#myForm').on('submit', function (event) {
+            event.preventDefault(); // отменяем стандартную перезагрузку страницы
+
+            const name = $('#nameInput').val().trim(); // читаем имя и убираем лишние пробелы
+            const password = $('#passInput').val();    // читаем пароль
+
+            // Проверка: имя не должно быть пустым
+            if (name === '') {
+                $('#nameInput').addClass('error-border').focus();
+                $('#greeting').text('Пожалуйста, введите имя!');
+                return; // выходим из обработчика
+            }
+
+            // Если всё ок — показываем приветствие
+            $('#greeting').text(`Привет, ${name}!`);
+        });
+    </script>
+
+</body>
+</html>

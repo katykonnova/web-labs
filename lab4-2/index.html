@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Екатерина — Веб-разработчик и Фотограф</title>
     <meta name="description" content="Портфолио Екатерины: веб-разработка, фотография, творчество.">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,5 +140,23 @@
     <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Наверх">↑</button>
 
     <script src="script.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Плавное появление карточек «Что здесь есть» с задержкой
+            $('.preview-card').hide().each(function (i) {
+                $(this).delay(i * 150).fadeIn(500);
+            });
+
+            // Лёгкая пульсация при наведении (подъём + возврат)
+            $('.preview-card').hover(
+                function () {
+                    $(this).stop(true, true).animate({ top: '-6px' }, 200);
+                },
+                function () {
+                    $(this).stop(true, true).animate({ top: '0px' }, 200);
+                }
+            );
+        });
+    </script>
 </body>
 </html>
